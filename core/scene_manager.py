@@ -6,6 +6,7 @@ from ui.scene import Scene
 
 class SceneManager:
     def __init__(self):
+        self.set_scene(ScenesEnum.MAIN_MENU)
         self.running = True
         self.is_f11_clicked = False
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)

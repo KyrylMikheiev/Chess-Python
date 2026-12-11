@@ -1,8 +1,9 @@
+import pygame
+
 from games.chess.controller import Controller
 from games.chess.ui import ChessUi
 from .move import Move
-import pygame
-from constants import *
+from constants.board import *
 
 class GameScene:
     

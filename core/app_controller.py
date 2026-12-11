@@ -5,7 +5,6 @@ class AppController:
     
     def __init__(self):
         self.scene_manager = SceneManager()
-        self.scene_manager.set_scene(ScenesEnum.MAIN_MENU)
         while self.scene_manager.running:
             self.scene_manager.run_frame()
 
