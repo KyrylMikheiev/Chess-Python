@@ -2,7 +2,7 @@ import pygame
 from constants import DEFAULT_STARTING_POSITION
 from core.scene_manager import SceneManager
 from games.chess.board import Board
-from games.chess.pieces.side import Side
+from games.chess.side import Side
 from scenes.menus.main_menu import MainMenu
 
 def get_sides_pieces(board, is_player_white):

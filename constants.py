@@ -2,7 +2,7 @@ import os
 
 import pygame
 
-from games.chess.pieces.consts import PieceType
+from games.chess.pieces.enums import PieceType
 
 #default window size
 WIDTH, HEIGHT = 1280, 1024
@@ -59,13 +59,6 @@ pieces = ["wp", "wr", "wn", "wb", "wq", "wk", "bp", "br", "bn", "bb", "bq", "bk"
 for piece in pieces:
     IMAGES[piece] = pygame.image.load(os.path.join("assets", "images", f'{piece}.png'))
 
-PIECE_DIRECTIONS = {
-    "r": [(+1, 0), (0, +1), (-1, 0), (0, -1)],
-    "b": [(+1, +1), (+1, -1), (-1, -1), (-1, +1)],
-    "n": [(-2, +1), (-1, +2), (+1, +2), (+2, +1), (-2, -1), (-1, -2), (+1, -2), (+2, -1)],
-    "q": [(+1, +1), (+1, -1), (-1, -1), (-1, +1), (+1, 0), (0, +1), (-1, 0), (0, -1)],
-    "k": [(0, +1), (+1, 0), (-1, 0), (0, -1), (+1, +1), (+1, -1), (-1, -1), (-1, +1)],
-}
 DEDAULT_BOARD = [
     [PieceType.ROOK,  PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN, PieceType.KING,  PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK ],
     [PieceType.PAWN,  PieceType.PAWN,   PieceType.PAWN,   PieceType.PAWN,  PieceType.PAWN,  PieceType.PAWN,   PieceType.PAWN,   PieceType.PAWN ],
