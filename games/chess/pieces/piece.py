@@ -54,7 +54,7 @@ class Piece(ABC):
 
     @abstractmethod
     def put_moves(self, board: Board, pos: Coordinates, moves: list[Move]) -> None:
-        pass
+        return None
 
     def put_moves_for_slidable_piece(self, board: Board, pos: Coordinates, moves: list[Move]):
         for dx, dy in self.move_dirs:
