@@ -6,36 +6,30 @@ import pygame
 from constants import *
 
 class GameScene:
-    
+
     def __init__(self, scene_manager, is_white):
-        
+
         self.scene_manager = scene_manager
         self.gs = GameState(is_white)
         self.valid_moves = self.gs.get_valid_moves()
-        self.load_images()
-        
+
         self.selected_square = ()
         self.player_clicks = []
         self.move_made = False
-        
+
         self.human_turn = is_white
 
         self.game_over = False
         self.ai_thinking = False
-        self.move_undone = False 
-        
+        self.move_undone = False
+
         self.ai_move = None
         self.move_finder_process = None
-        
+
         self.return_queue = None
-        
-    def load_images(self):
-        pieces = ["wp", "wr", "wn", "wb", "wq", "wk", "bp", "br", "bn", "bb", "bq", "bk"]
-        for piece in pieces:
-            IMAGES[piece] = pygame.image.load(os.path.join("assets", "images", f'{piece}.png'))
-        
+
     def update(self):
-        self.handle_ai_move()    
+        self.handle_ai_move()
         if self.move_made:
             self.valid_moves = self.gs.get_valid_moves()
             self.move_made = False
@@ -54,18 +48,18 @@ class GameScene:
 
     def abrupt_game_button(self, screen):
         pass
-    
-    def handle_event(self, event: pygame.event):
+
+    def handle_event(self, event: pygame.event.EventType):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_z:
                 self.undo_move()
             if event.key == pygame.K_r:
                 self.reset_game()
-        
+
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.human_turn:
             self.handle_human_move()
 
-    
+
     def handle_ai_move(self):
         if self.game_over or self.human_turn or self.move_undone:
             return
@@ -75,18 +69,18 @@ class GameScene:
             self.return_queue = Queue() # used to pass data between processes/ threads
             self.move_finder_process = Process(target=ai.find_best_move, args=(self.gs, self.valid_moves, self.return_queue))
             self.move_finder_process.start() # starting the process
-            
+
         if not self.move_finder_process.is_alive():
-            # print('Done thinking!!!') 
+            # print('Done thinking!!!')
             if not self.return_queue.empty():
                 self.ai_move = self.return_queue.get()
             else:
                 print("AI process terminated before returning a move.")
-                self.ai_move =  ai.find_random_move(self.valid_moves)  
+                self.ai_move =  ai.find_random_move(self.valid_moves)
             self.gs.make_move(self.ai_move)
             self.move_made = True
             self.ai_thinking = False
-    
+
     def handle_human_move(self):
         mouse_pos = pygame.mouse.get_pos()
         if mouse_pos[0] in range (x_offset, x_offset + BOARD_SIZE) and mouse_pos[1] in range (y_offset, y_offset + BOARD_SIZE):
@@ -111,14 +105,14 @@ class GameScene:
                         break
                 if not self.move_made:
                     self.player_clicks = [self.selected_square]
-    
+
     def reset_game(self):
         print("reset game")
         if self.ai_thinking:
             self.move_finder_process.terminate()
             self.ai_thinking = False
         self.scene_manager.change_scene(GameScene(self.scene_manager, self.gs.is_players_color_white))
-        
+
     def undo_move(self):
         self.gs.undo_move()
         self.move_made = True
@@ -126,19 +120,19 @@ class GameScene:
         if self.ai_thinking:
             self.move_finder_process.terminate()
             self.ai_thinking = False
-        self.move_undone = True  
-        
+        self.move_undone = True
+
     '''
     drawings in render method:
     '''
-    
+
     def draw_board(self, screen):
         for i in range(8):
             for j in range(8):
                 rect = pygame.Rect(j*SQUARE_SIZE + x_offset, i*SQUARE_SIZE + y_offset, SQUARE_SIZE, SQUARE_SIZE)
                 pygame.draw.rect(screen, WHITE if (i + j) % 2 == 0 else BLACK, rect)
 
-    def highlight_squares(self, screen, gs:  GameState, valid_moves, selected_square):
+    def highlight_squares(self, screen, gs:  GameState, valid_moves: list[Move], selected_square):
         if selected_square != ():
             r, c = selected_square
             if gs.board[r][c][0] == ("w" if gs.white_to_move else "b"):
@@ -148,31 +142,32 @@ class GameScene:
                 screen.blit(s, (c*SQUARE_SIZE + x_offset, r*SQUARE_SIZE + y_offset))
                 s.fill(LEGAL_MOVES_COLOR)
                 for move in valid_moves:
-                    move: Move
                     if move.start_row == r and move.start_col == c:
                         screen.blit(s, (move.end_col*SQUARE_SIZE + x_offset, move.end_row*SQUARE_SIZE + y_offset))
 
     def draw_pieces_and_chars(self, screen, board, is_players_color_white):
         CHAR_FONT = pygame.font.SysFont(None, 25)
-        
+
         for r in range(8):
             for c in range(8):
                 piece = board[r][c]
                 if piece != "--":
                     screen.blit(IMAGES[piece], pygame.Rect(x_offset + c*SQUARE_SIZE - 3, y_offset + r*SQUARE_SIZE - 5, SQUARE_SIZE, SQUARE_SIZE))
+                # draw rank numbers (1-8)
                 if c == 0:
                     char_text = CHAR_FONT.render(str(8-r) if is_players_color_white else str(r + 1), True, BLACK if r % 2 == 0 else WHITE)
                     screen.blit(char_text, (c*SQUARE_SIZE + x_offset + 5, r*SQUARE_SIZE + y_offset + 5))
+                # draw file chars (a-h)
                 if r == 7:
                     char_text = CHAR_FONT.render(chr(97+c) if is_players_color_white else chr(104-c), True, BLACK if c % 2 != 0 else WHITE)
-                    screen.blit(char_text, ((c+1)*SQUARE_SIZE + x_offset - 15, (r+1)*SQUARE_SIZE + y_offset - 20)) 
+                    screen.blit(char_text, ((c+1)*SQUARE_SIZE + x_offset - 15, (r+1)*SQUARE_SIZE + y_offset - 20))
 
     def draw_text(self, screen, text):
         title_font = pygame.font.SysFont(None, 70)
         textObject = title_font.render(text, 0, pygame.Color('Black'))
         textLocation = pygame.Rect(0, 0, WIDTH, HEIGHT).move(WIDTH/2 - textObject.get_width()/2, HEIGHT/2 - textObject.get_height()/2)
         screen.blit(textObject, textLocation)
-    
+
     def handle_pop_up(self, screen):
         if self.gs.checkmate:
             self.game_over = True
@@ -184,8 +179,8 @@ class GameScene:
             self.game_over = True
             self.draw_text(screen, "stalemate")
         elif self.gs.in_check:
-            self.draw_text(screen, "check") 
-            
+            self.draw_text(screen, "check")
+
     def highlight_move(self, screen, move_log):
         if move_log:
             moveID = move_log[-1].moveID
