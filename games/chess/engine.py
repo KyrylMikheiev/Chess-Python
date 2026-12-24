@@ -16,15 +16,7 @@ class GameState:
         self.player_to_move = self.is_players_color_white
 
         self.move_log = []
-        self.move_functions = {
-                                "p": self.get_pawn_moves, "r": self.get_rook_moves,
-                                "n": self.get_knight_moves, "b": self.get_bishop_moves,
-                                "q": self.get_queen_moves, "k": self.get_king_moves
-                               }
         self.possible_en_passant_end_square = () #cordinates of where piece ends up landing after en passant
-
-    def get_players_color(self):
-        return self.is_players_color_white
 
     def make_move(self, move: Move):
         self.board[move.start_row][move.start_col] = "--"
