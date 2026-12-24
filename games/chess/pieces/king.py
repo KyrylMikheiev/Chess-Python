@@ -10,6 +10,7 @@ class King(Piece):
     def __init__(self, color):
         move_dirs: list[Direction] = [(+1, +1), (+1, -1), (-1, -1), (-1, +1), (+1, 0), (0, +1), (-1, 0), (0, -1)]
         super().__init__(color, PieceType.KING, move_dirs)
+        self.moved = False
 
     #TODO: logic with knight moves is similar -> put into one method?
     def put_moves(self, board: Board, pos: Coordinates, moves: list[Move]) -> None:

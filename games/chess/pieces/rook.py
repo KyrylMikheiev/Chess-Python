@@ -9,6 +9,7 @@ class Rook(Piece):
     def __init__(self, color):
         move_dirs: list[Direction] = [(+1, 0), (0, +1), (-1, 0), (0, -1)]
         super().__init__(color, PieceType.ROOK, move_dirs)
+        self.moved = False
 
     def put_moves(self, board: Board, pos: Coordinates, moves: list[Move]) -> None:
         self.put_moves_for_slidable_piece(board, pos, moves)
