@@ -1,4 +1,5 @@
 from games.chess.coordinates import Coordinates
+from games.chess.move import Move
 from games.chess.pieces.empty_piece import Empty
 from games.chess.pieces.piece import Piece
 from games.chess.pieces.pawn import Pawn
@@ -34,3 +35,7 @@ class Board:
             pos = Coordinates(self.pawn_row, i)
             pawn = Pawn(self.color)
             self.set_piece(pos, pawn)
+
+    def update_with(self, move: Move):
+        self.set_piece(move.start, Empty())
+        self.set_piece(move.end, move.piece)
