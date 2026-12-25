@@ -18,10 +18,20 @@ class Board:
     def get_piece(self, pos: Coordinates) -> Piece:
         return self.board[pos.x][pos.y]
 
-    def compare_with_on_squares(self, square1: Coordinates, square2: Coordinates) -> bool:
+    def get_coords_of(self, piece: Piece) -> Coordinates:
+        for i in range(8):
+            for j in range(8):
+                #using try_create is probably better approach
+                # but as we go trough fixed size board
+                # we may use this constructor instead of it
+                coords = Coordinates(i, j)
+                if self.get_piece(coords).compare_with(piece):
+                    return coords
+
+    def compare_pieces_on_squares(self, square1: Coordinates, square2: Coordinates) -> bool:
         return self.get_piece(square1).compare_with(self.get_piece(square2))
 
-    def is_empty_square(self, square: Coordinates) -> bool:
+    def is_square_empty(self, square: Coordinates) -> bool:
         return self.get_piece(square).compare_with(Empty())
 
     def print(self):
