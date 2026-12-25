@@ -23,17 +23,6 @@ class Side:
         self.pawn_row = 6 if players_side else 1
         self.castle_rights = CastleRights()
 
-    # def place_pieces(self):
-    #     for i in range(8):
-    #         for j in range(8):
-    #             piece_type = DEDAULT_BOARD[i][j]
-    #             # make sure each init method from dictionary only needs color (empty piece e.g doesnt need anything)
-    #             if piece_type != PieceType.EMPTY:
-    #                 piece = PIECE_CLASSES[piece_type](self.color)
-    #             else:
-    #                 piece = Empty()
-    #             self.board.set_piece(Coordinates(i, j), piece)
-
     def get_all_possible_moves(self, board: Board) -> list[Move]:
         moves: list[Move] = []
         for i in range(8):
@@ -45,3 +34,14 @@ class Side:
                     # for efficiency purpouses we calculate it once here and give it out
                     piece.put_moves(board, pos, moves)
         return moves
+
+    # def place_pieces(self):
+    #     for i in range(8):
+    #         for j in range(8):
+    #             piece_type = DEDAULT_BOARD[i][j]
+    #             # make sure each init method from dictionary only needs color (empty piece e.g doesnt need anything)
+    #             if piece_type != PieceType.EMPTY:
+    #                 piece = PIECE_CLASSES[piece_type](self.color)
+    #             else:
+    #                 piece = Empty()
+    #             self.board.set_piece(Coordinates(i, j), piece)
